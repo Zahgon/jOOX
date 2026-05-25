@@ -1,7 +1,5 @@
 package org.joox.selector;
 
-
-
 /**
  * An implementation of {@link Specifier} for the negation pseudo-class.
  *
@@ -11,7 +9,9 @@ package org.joox.selector;
  */
 class NegationSpecifier implements Specifier {
 
-    /** The negation {@linkplain Selector selector}. */
+    /**
+     * The negation {@linkplain Selector selector}.
+     */
     private final Selector selector;
 
     /**
@@ -30,7 +30,7 @@ class NegationSpecifier implements Specifier {
      * @return The negation selector.
      */
     public Selector getSelector() {
-        return selector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,6 @@ class NegationSpecifier implements Specifier {
      */
     @Override
     public Type getType() {
-        return Type.NEGATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package org.joox.selector;
 
 import java.util.List;
 
-
 /**
  * Represents a selector.
  * <p/>
@@ -14,7 +13,9 @@ import java.util.List;
  */
 class Selector {
 
-    /** The universal tag name (i.e. {@code *}). */
+    /**
+     * The universal tag name (i.e. {@code *}).
+     */
     public static final String UNIVERSAL_TAG = "*";
 
     /**
@@ -23,16 +24,23 @@ class Selector {
      * @see <a href="http://www.w3.org/TR/css3-selectors/#combinators">Combinators description</a>
      */
     public static enum Combinator {
-        DESCENDANT, CHILD, ADJACENT_SIBLING, GENERAL_SIBLING
-    };
 
-    /** Tag name. */
+        DESCENDANT, CHILD, ADJACENT_SIBLING, GENERAL_SIBLING
+    }
+
+    /**
+     * Tag name.
+     */
     private final String tagName;
 
-    /** Combinator */
+    /**
+     * Combinator
+     */
     private final Combinator combinator;
 
-    /** A list of {@linkplain Specifier specifiers}. */
+    /**
+     * A list of {@linkplain Specifier specifiers}.
+     */
     private final List<Specifier> specifiers;
 
     /**
@@ -99,7 +107,7 @@ class Selector {
      * @return The tag name.
      */
     public String getTagName() {
-        return tagName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +116,7 @@ class Selector {
      * @return The combinator.
      */
     public Combinator getCombinator() {
-        return combinator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +125,7 @@ class Selector {
      * @return The list of specifiers or {@code null}.
      */
     public List<Specifier> getSpecifiers() {
-        return specifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +134,6 @@ class Selector {
      * @return <code>true</code> or <code>false</code>.
      */
     public boolean hasSpecifiers() {
-        return specifiers != null && !specifiers.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

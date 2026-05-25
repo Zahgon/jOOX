@@ -1,7 +1,5 @@
 package org.joox.selector;
 
-
-
 /**
  * An implementation of {@link Specifier} for {@code nth-*} pseudo-classes.
  *
@@ -11,16 +9,24 @@ package org.joox.selector;
  */
 class PseudoNthSpecifier implements Specifier {
 
-    /** The {@code nth-*} pseudo-class value (i.e. {@code nth-child} etc). */
+    /**
+     * The {@code nth-*} pseudo-class value (i.e. {@code nth-child} etc).
+     */
     private final String value;
 
-    /** The {@code nth-*} pseudo-class argument (i.e. {@code 2n+1} etc). */
+    /**
+     * The {@code nth-*} pseudo-class argument (i.e. {@code 2n+1} etc).
+     */
     private final String argument;
 
-    /** The parsed <em>a</em> value. */
+    /**
+     * The parsed <em>a</em> value.
+     */
     private int a = 0;
 
-    /** The parsed <em>b</em> value. */
+    /**
+     * The parsed <em>b</em> value.
+     */
     private int b = 0;
 
     /**
@@ -44,7 +50,7 @@ class PseudoNthSpecifier implements Specifier {
      * @return The argument.
      */
     public String getArgument() {
-        return argument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +59,7 @@ class PseudoNthSpecifier implements Specifier {
      * @return The value.
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +67,7 @@ class PseudoNthSpecifier implements Specifier {
      */
     @Override
     public Type getType() {
-        return Type.PSEUDO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,21 +77,7 @@ class PseudoNthSpecifier implements Specifier {
      * @return <code>true</code> or <code>false</code>.
      */
     public boolean isMatch(int count) {
-        if (a == 0) {
-            return count == b;
-        } else if (a > 0) {
-            if (count < b) {
-                return false;
-            }
-
-            return (count - b) % a == 0;
-        } else {
-            if (count > b) {
-                return false;
-            }
-
-            return (b - count) % (-a) == 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +101,6 @@ class PseudoNthSpecifier implements Specifier {
                 } else {
                     a = Integer.parseInt(str.substring(0, n));
                 }
-
                 if ((n + 1) != str.length()) {
                     b = Integer.parseInt(str.substring(n + 1, str.length()));
                 }
@@ -118,5 +109,4 @@ class PseudoNthSpecifier implements Specifier {
             }
         }
     }
-
 }

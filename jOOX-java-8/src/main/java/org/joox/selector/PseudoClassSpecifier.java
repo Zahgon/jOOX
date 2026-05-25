@@ -1,7 +1,5 @@
 package org.joox.selector;
 
-
-
 /**
  * An implementation of {@link Specifier} for pseudo-classes.
  * <p/>
@@ -16,7 +14,9 @@ package org.joox.selector;
  */
 class PseudoClassSpecifier implements Specifier {
 
-    /** The pseudo-class value. */
+    /**
+     * The pseudo-class value.
+     */
     private final String value;
 
     /**
@@ -35,7 +35,7 @@ class PseudoClassSpecifier implements Specifier {
      * @return The pseudo-class value.
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +43,6 @@ class PseudoClassSpecifier implements Specifier {
      */
     @Override
     public Type getType() {
-        return Type.PSEUDO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

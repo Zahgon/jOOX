@@ -14,7 +14,6 @@
 package org.joox;
 
 import java.util.Iterator;
-
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -25,7 +24,8 @@ import org.w3c.dom.NodeList;
 class Elements implements Iterable<Element> {
 
     private final NodeList elements;
-    private final int      length;
+
+    private final int length;
 
     Elements(NodeList elements) {
         this.elements = elements;
@@ -34,27 +34,23 @@ class Elements implements Iterable<Element> {
 
     @Override
     public Iterator<Element> iterator() {
-        return new ElementIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class ElementIterator implements Iterator<Element> {
 
-        private int     i    = 0;
+        private int i = 0;
+
         private Element next = null;
 
         @Override
         public boolean hasNext() {
-            return (next != null) || ((next = findNext()) != null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Element next() {
-            try {
-                return findNext();
-            }
-            finally {
-                next = null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -64,20 +60,18 @@ class Elements implements Iterable<Element> {
             if (next == null) {
                 while (i < length) {
                     Node node = elements.item(i++);
-
                     if (node.getNodeType() == Node.ELEMENT_NODE) {
                         next = (Element) node;
                         break;
                     }
                 }
             }
-
             return next;
         }
 
         @Override
         public void remove() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

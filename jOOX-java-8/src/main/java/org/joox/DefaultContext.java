@@ -14,7 +14,6 @@
 package org.joox;
 
 import static org.joox.JOOX.$;
-
 import org.w3c.dom.Element;
 
 /**
@@ -23,10 +22,15 @@ import org.w3c.dom.Element;
 class DefaultContext implements Context {
 
     private final Element match;
+
     private final Element element;
+
     private final int matchIndex;
+
     private final int elementIndex;
+
     private final int matchSize;
+
     private final int elementSize;
 
     DefaultContext(Element match, int matchIndex, int matchSize, Element element, int elementIndex, int elementSize) {
@@ -44,40 +48,39 @@ class DefaultContext implements Context {
 
     @Override
     public final Element element() {
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int elementIndex() {
-        return elementIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int elementSize() {
-        return elementSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Element match() {
-        return match;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int matchIndex() {
-        return matchIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int matchSize() {
-        return matchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Object
     // -------------------------------------------------------------------------
-
     @Override
     public String toString() {
-        return $(element).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

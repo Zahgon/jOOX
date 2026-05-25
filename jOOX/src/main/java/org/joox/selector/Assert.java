@@ -21,9 +21,7 @@ final class Assert {
      * @param message The exception message if the {@code expression} is {@code false}.
      */
     public static void isTrue(boolean expression, String message) {
-        if (!expression) {
-            throw new IllegalArgumentException(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,9 +32,6 @@ final class Assert {
      * @param message The exception message if the {@code object} is {@code null}.
      */
     public static void notNull(Object object, String message) {
-        if (object == null) {
-            throw new IllegalArgumentException(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

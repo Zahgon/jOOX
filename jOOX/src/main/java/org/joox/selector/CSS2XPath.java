@@ -40,190 +40,14 @@ public final class CSS2XPath {
      * Convert a CSS selector expression to an XPath expression
      */
     public static final String css2xpath(String css) {
-        return css2xpath(css, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Convert a CSS selector expression to an XPath expression
      */
     public static final String css2xpath(String css, boolean isRoot) {
-        Scanner scanner = new Scanner(css);
-        List<List<Selector>> selectors = scanner.scan();
-
-        StringBuilder sb = new StringBuilder();
-        String selectorSeparator = "";
-        for (List<Selector> selector : selectors) {
-            sb.append(selectorSeparator);
-
-            // [#95] Append a dot if we should match only descendants of a
-            // non-root element
-            if (!isRoot) {
-                sb.append(".");
-            }
-
-            for (Selector s : selector) {
-                switch (s.getCombinator()) {
-                    case CHILD:
-                        sb.append("/");
-                        break;
-                    case DESCENDANT:
-                        sb.append("//");
-                        break;
-                    case ADJACENT_SIBLING:
-
-                        // TODO: Implement this
-                        sb.append("?????");
-                        break;
-                    case GENERAL_SIBLING:
-
-                        // TODO: Implement this
-                        sb.append("?????");
-                        break;
-                }
-
-                // [#163] To stay on the safe side, we need namespace unaware XPath expressions here
-                //        Do this only for actual tag names, not e.g. * or other special characters
-                if (SIMPLE_SELECTOR.matcher(s.getTagName()).matches())
-                    sb.append("*[local-name() = '").append(s.getTagName()).append("']");
-                else
-                    sb.append(s.getTagName());
-
-                // [#163] This would be an XPath 2.0 syntax, not supported by Java's built-in XPath libraries
-                // sb.append("*:").append(s.getTagName());
-
-                if (s.hasSpecifiers()) {
-                    for (Specifier specifier : s.getSpecifiers()) {
-                        switch (specifier.getType()) {
-                            case ATTRIBUTE: {
-                                AttributeSpecifier a = ((AttributeSpecifier) specifier);
-
-                                sb.append("[");
-
-                                if (a.getMatch() == null) {
-                                    sb.append("@");
-                                    sb.append(a.getName());
-                                }
-                                else {
-                                    switch (a.getMatch()) {
-                                        case EXACT: {
-                                            sb.append("@");
-                                            sb.append(a.getName());
-                                            sb.append("='");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("'");
-                                            break;
-                                        }
-
-                                        case CONTAINS: {
-                                            sb.append("contains(@");
-                                            sb.append(a.getName());
-                                            sb.append(", '");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("')");
-                                            break;
-                                        }
-
-                                        case HYPHEN: {
-                                            sb.append("@");
-                                            sb.append(a.getName());
-                                            sb.append("='");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("' or starts-with(@");
-                                            sb.append(a.getName());
-                                            sb.append(", '");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("-')");
-                                            break;
-                                        }
-
-                                        case PREFIX: {
-                                            sb.append("starts-with(@");
-                                            sb.append(a.getName());
-                                            sb.append(", '");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("')");
-                                            break;
-                                        }
-
-                                        case SUFFIX: {
-                                            endsWith(sb, a.getName(), a.getValue());
-                                            break;
-                                        }
-
-                                        case LIST: {
-                                            sb.append("@");
-                                            sb.append(a.getName());
-                                            sb.append("='");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append("' or starts-with(@");
-                                            sb.append(a.getName());
-                                            sb.append(", '");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append(" ')");
-                                            sb.append(" or ");
-                                            endsWith(sb, a.getName(), " " + a.getValue());
-                                            sb.append(" or contains(@");
-                                            sb.append(a.getName());
-                                            sb.append(", ' ");
-                                            sb.append(a.getValue().replace("'", "\\'"));
-                                            sb.append(" ')");
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                sb.append("]");
-                                break;
-                            }
-
-                            case NEGATION: {
-                                sb.append("[not(");
-
-                                // TODO: implement this..??
-
-                                sb.append(")]");
-                                break;
-                            }
-
-                            case PSEUDO: {
-                                if (specifier instanceof PseudoClassSpecifier) {
-                                    PseudoClassSpecifier p = ((PseudoClassSpecifier) specifier);
-                                    String value = p.getValue();
-
-                                    if ("empty".equals(value))
-                                        sb.append("[not(*|@*|node())]");
-                                    else if ("first-child".equals(value))
-                                        sb.append("[not(preceding-sibling::*)]");
-                                    else if ("last-child".equals(value))
-                                        sb.append("[not(following-sibling::*)]");
-                                    else if ("only-child".equals(value))
-                                        sb.append("[not(preceding-sibling::*) and not(following-sibling::*)]");
-                                    else if ("root".equals(value))
-                                        sb.append("[not(parent::*)]");
-                                }
-                                else if (specifier instanceof PseudoNthSpecifier) {
-                                    PseudoNthSpecifier p = ((PseudoNthSpecifier) specifier);
-                                    String value = p.getValue();
-
-                                    if ("nth-child".equals(value)) {
-                                        sb.append("[count(preceding-sibling::*) = ");
-                                        sb.append(p.getArgument());
-                                        sb.append(" - 1]");
-                                    }
-
-                                    // TODO: Implement this...?
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            selectorSeparator = " | ";
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,5 +65,4 @@ public final class CSS2XPath {
         sb.append(value.replace("'", "\\'"));
         sb.append("') + 1)");
     }
-
 }

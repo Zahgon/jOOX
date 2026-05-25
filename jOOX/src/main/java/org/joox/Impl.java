@@ -26,7 +26,6 @@ import static org.joox.Util.getNamespace;
 import static org.joox.Util.nonNull;
 import static org.joox.Util.stripNamespace;
 import static org.joox.selector.CSS2XPath.css2xpath;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -50,7 +49,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Pattern;
-
 import jakarta.xml.bind.JAXB;
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.namespace.QName;
@@ -68,7 +66,6 @@ import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 import javax.xml.xpath.XPathVariableResolver;
-
 import org.w3c.dom.Attr;
 import org.w3c.dom.Document;
 import org.w3c.dom.DocumentFragment;
@@ -82,15 +79,17 @@ import org.w3c.dom.NodeList;
  */
 class Impl implements Match {
 
-    private final Document            document;
-    private final List<Element>       elements;
-    private final Impl                previousMatch;
+    private final Document document;
+
+    private final List<Element> elements;
+
+    private final Impl previousMatch;
+
     private final Map<String, String> namespaces;
 
     // -------------------------------------------------------------------------
     // XXX: Initialisation
     // -------------------------------------------------------------------------
-
     Impl(Document document, Map<String, String> namespaces) {
         this(document, namespaces, null);
     }
@@ -103,392 +102,242 @@ class Impl implements Match {
     }
 
     final Impl addNodeLists(List<NodeList> lists) {
-        for (NodeList list : lists)
-            addNodeList(list);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final Impl addNodeList(NodeList list) {
-        final int length = list.getLength();
-
-        for (int i = 0; i < length; i++)
-            elements.add((Element) list.item(i));
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final Impl addUniqueElements(Element... e) {
-        return addUniqueElements(Arrays.asList(e));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final Impl addUniqueElements(List<Element> e) {
-        final int size = e.size();
-
-        if (size == 1) {
-            Element element = e.get(0);
-
-            elements.remove(element);
-            elements.add(element);
-        }
-        else if (size > 1) {
-            Set<Element> set = new LinkedHashSet<>(e);
-
-            elements.removeAll(set);
-            elements.addAll(set);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final Impl addElements(Element... e) {
-        this.elements.addAll(Arrays.asList(e));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final Impl addElements(Collection<Element> e) {
-        this.elements.addAll(e);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Iterable API
     // -------------------------------------------------------------------------
-
     @Override
     public final Iterator<Element> iterator() {
-        return elements.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Namespace-related API
     // -------------------------------------------------------------------------
-
     @Override
     public final Match namespace(String namespacePrefix, String namespaceURI) {
-        return namespaces(Collections.singletonMap(namespacePrefix, namespaceURI));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match namespaces(Map<String, String> map) {
-        Impl result = copy();
-        result.namespaces.putAll(map);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String namespaceURI() {
-        return namespaceURI(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String namespaceURI(int index) {
-        Element element = get(index);
-
-        if (element != null)
-            return element.getNamespaceURI();
-        else
-            return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> namespaceURIs() {
-        List<String> result = new ArrayList<>();
-
-        for (int i = 0; i < elements.size(); i++)
-            result.add(namespaceURI(i));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> namespaceURIs(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(namespaceURI(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String namespacePrefix() {
-        return namespacePrefix(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String namespacePrefix(int index) {
-        Element element = get(index);
-
-        if (element != null)
-            return getNamespace(element.getTagName());
-        else
-            return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> namespacePrefixes() {
-        List<String> result = new ArrayList<>();
-
-        for (int i = 0; i < elements.size(); i++)
-            result.add(namespacePrefix(i));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> namespacePrefixes(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(namespacePrefix(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Match API
     // -------------------------------------------------------------------------
-
     @Override
     public final Document document() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Element get(int index) {
-        final int size = elements.size();
-
-        if (index >= 0) {
-            if (index < size)
-                return elements.get(index);
-            else
-                return null;
-        }
-        else {
-            final int calculated = size + index;
-
-            if (calculated >= 0 && calculated < size)
-                return elements.get(calculated);
-            else
-                return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<Element> get(int... indexes) {
-        List<Element> result = new ArrayList<>();
-
-        for (int i : indexes)
-            result.add(get(i));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<Element> get() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int size() {
-        return elements.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isEmpty() {
-        return elements.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isNotEmpty() {
-        return !isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl add(Element... e) {
-        Impl x = copy();
-        x.addUniqueElements(e);
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl add(Match... e) {
-        Impl x = copy();
-
-        for (Match element : e)
-            x.addUniqueElements(element.get());
-
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl reverse() {
-        List<Element> reversed = new ArrayList<>(elements);
-        Collections.reverse(reversed);
-        return new Impl(document, namespaces).addElements(reversed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl andSelf() {
-        if (previousMatch != null)
-            addUniqueElements(previousMatch.get());
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl child() {
-        return child(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl child(String selector) {
-        return child(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl child(Filter filter) {
-        return children(filter).eq(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl child(int index) {
-        return children(JOOX.at(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl children() {
-        return children(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl children(int... indexes) {
-        return children(JOOX.at(indexes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl children(String selector) {
-        return children(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl children(Filter filter) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            List<Element> list = list(match.getChildNodes());
-            int elementSize = list.size();
-
-            for (int elementIndex = 0; elementIndex < elementSize; elementIndex++) {
-                Element e = list.get(elementIndex);
-
-                if (filter.filter(context(match, matchIndex, size, e, elementIndex, elementSize)))
-                    result.add(e);
-            }
-        }
-
-        return new Impl(document, namespaces, this).addUniqueElements(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<Match> each() {
-        List<Match> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(new Impl(document, namespaces).addElements(element));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl each(Each each) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++)
-            each.each(context(get(matchIndex), matchIndex, size));
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl each(Each... each) {
-        return each(chain(each));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl each(Iterable<? extends Each> each) {
-        return each(chain(each));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl filter(String selector) {
-        return filter(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl filter(Filter filter) {
-        return new Impl(document, namespaces).addElements(filter0(filter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final List<Element> filter0(Filter filter) {
         final int size = size();
         List<Element> result = new ArrayList<>();
-
         for (int matchIndex = 0; matchIndex < size; matchIndex++) {
             Element match = get(matchIndex);
-
             if (filter.filter(context(match, matchIndex, size)))
                 result.add(match);
         }
-
         return result;
     }
 
     @Override
     public final Impl eq(int... indexes) {
-        Impl result = new Impl(document, namespaces);
-
-        for (Element e : get(indexes))
-            if (e != null)
-                result.addElements(e);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl find() {
-        return find(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl find(final String selector) {
-
-        // The * selector is evaluated using the standard DOM API
-        if ("*".equals(selector)) {
-            List<NodeList> result = new ArrayList<>();
-
-            for (Element element : elements)
-                result.add(element.getElementsByTagName(selector));
-
-            return new Impl(document, namespaces, this).addNodeLists(result);
-        }
-
-        // Simple selectors are valid XML element names without namespaces. They
-        // are fetched using a namespace-stripping filter.
-
-        // [#107] Note, Element.getElementsByTagNameNS() cannot be used, as the
-        // underlying document may not be namespace-aware!
-        else if (SIMPLE_SELECTOR.matcher(selector).matches()) {
-            return find(JOOX.tag(selector, true));
-        }
-
-        // CSS selectors are transformed to XPath expressions
-        else {
-            return new Impl(document, namespaces, this).addElements(xpath(css2xpath(selector, isRoot())).get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -496,353 +345,259 @@ class Impl implements Match {
      * the matched elements
      */
     private boolean isRoot() {
-        for (Element element : elements)
-            if (element.getParentNode().getNodeType() == Node.DOCUMENT_NODE)
-                return true;
-
+        for (Element element : elements) if (element.getParentNode().getNodeType() == Node.DOCUMENT_NODE)
+            return true;
         return false;
     }
 
     @Override
     public final Impl find(Filter filter) {
-        List<Element> result = new ArrayList<>();
-
-        final int size = size();
-        final boolean fast = isFast(filter);
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-
-            final NodeList nodes = match.getElementsByTagName("*");
-            final int elementSize = fast ? -1 : nodes.getLength();
-
-            inner: for (int elementIndex = 0;; elementIndex++) {
-                Element e = (Element) nodes.item(elementIndex);
-
-                if (e == null)
-                    break inner;
-                else if (filter.filter(context(match, matchIndex, size, e, elementIndex, elementSize)))
-                    result.add(e);
-            }
-        }
-
-        return new Impl(document, namespaces, this).addUniqueElements(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl xpath(String expression) {
-        return xpath(expression, new Object[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl xpath(String expression, Object... variables) {
-        List<Element> result = new ArrayList<>();
-
-        try {
-            XPathFactory factory = XPathFactory.newInstance();
-            XPath xpath = factory.newXPath();
-
-            // Add the xalan ExtensionNamespaceContext if Xalan is available
-            Util.xalanExtensionAware(xpath);
-
-            // Add a variable resolver if we have any variables
-            if (variables != null && variables.length != 0)
-                xpath.setXPathVariableResolver(new VariableResolver(expression, variables));
-
-            // [#9] Chain namespace contexts, in case namespaces could be needed
-            if (!namespaces.isEmpty() || expression.contains(":"))
-                xpath.setNamespaceContext(new ChainedContext(xpath.getNamespaceContext()));
-
-            XPathExpression exp = xpath.compile(expression);
-            for (Element element : get())
-                for (Element match : iterable((NodeList) exp.evaluate(element, XPathConstants.NODESET)))
-                    result.add(match);
-        }
-        catch (XPathExpressionException e) {
-            throw new RuntimeException(e);
-        }
-
-        return new Impl(document, namespaces).addUniqueElements(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl first() {
-        if (size() > 0)
-            return new Impl(document, namespaces).addElements(get(0));
-        else
-            return new Impl(document, namespaces);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl has(String selector) {
-        return has(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl has(Filter filter) {
-        List<Element> result = new ArrayList<>();
-
-        final int size = size();
-        final boolean fast = isFast(filter);
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-
-            final NodeList nodes = match.getElementsByTagName("*");
-            final int elementSize = fast ? -1 : nodes.getLength();
-
-            inner: for (int elementIndex = 0;; elementIndex++) {
-                Element e = (Element) nodes.item(elementIndex);
-
-                if (e == null) {
-                    break inner;
-                }
-                else if (filter.filter(context(match, matchIndex, size, e, elementIndex, elementSize))) {
-                    result.add(match);
-                    break inner;
-                }
-            }
-        }
-
-        return new Impl(document, namespaces).addElements(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean is(String selector) {
-        return is(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean is(Filter filter) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-
-            if (filter.filter(context(match, matchIndex, size)))
-                return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl last() {
-        final int size = size();
-
-        if (size > 0)
-            return new Impl(document, namespaces).addElements(get(size - 1));
-        else
-            return new Impl(document, namespaces);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <E> List<E> map(Mapper<E> map) {
-        final int size = size();
-        final List<E> result = new ArrayList<>();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++)
-            result.add(map.map(context(get(matchIndex), matchIndex, size)));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl next() {
-        return next(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl next(String selector) {
-        return next(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl next(Filter filter) {
-        return next(false, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextAll() {
-        return nextAll(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextAll(String selector) {
-        return nextAll(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextAll(Filter filter) {
-        return next(true, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(String until) {
-        return nextUntil(selector(until));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(Filter until) {
-        return nextUntil(until, all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(String until, String selector) {
-        return nextUntil(selector(until), selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(String until, Filter filter) {
-        return nextUntil(selector(until), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(Filter until, String selector) {
-        return nextUntil(until, selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl nextUntil(Filter until, Filter filter) {
-        return next(true, until, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Impl next(boolean all, Filter until, Filter filter) {
-        return axis(all, until, filter, Node::getNextSibling, l -> {});
+        return axis(all, until, filter, Node::getNextSibling, l -> {
+        });
     }
 
     @Override
     public final Impl not(String selector) {
-        return not(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl not(Filter filter) {
-        return filter(JOOX.not(filter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parent() {
-        return parent(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parent(String selector) {
-        return parent(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parent(Filter filter) {
-        return parents(false, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parents() {
-        return parents(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parents(String selector) {
-        return parents(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parents(Filter filter) {
-        return parents(true, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(String until) {
-        return parentsUntil(selector(until), all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(Filter until) {
-        return parentsUntil(until, all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(String until, String selector) {
-        return parentsUntil(selector(until), selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(String until, Filter filter) {
-        return parentsUntil(selector(until), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(Filter until, String selector) {
-        return parentsUntil(until, selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl parentsUntil(Filter until, Filter filter) {
-        return parents(true, until, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Impl parents(boolean all, Filter until, Filter filter) {
-        return axis(all, until, filter, Node::getParentNode, l -> {});
+        return axis(all, until, filter, Node::getParentNode, l -> {
+        });
     }
 
     @Override
     public final Impl prev() {
-        return prev(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prev(String selector) {
-        return prev(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prev(Filter filter) {
-        return prev(false, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevAll() {
-        return prevAll(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevAll(String selector) {
-        return prevAll(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevAll(Filter filter) {
-        return prev(true, none(), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(String until) {
-        return prevUntil(selector(until));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(Filter until) {
-        return prevUntil(until, all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(String until, String selector) {
-        return prevUntil(selector(until), selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(String until, Filter filter) {
-        return prevUntil(selector(until), filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(Filter until, String selector) {
-        return prevUntil(until, selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prevUntil(Filter until, Filter filter) {
-        return prev(true, until, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Impl prev(boolean all, Filter until, Filter filter) {
@@ -852,472 +607,243 @@ class Impl implements Match {
     private final Impl axis(boolean all, Filter until, Filter filter, Function<Node, Node> iterate, Consumer<List<Element>> finisher) {
         final int size = size();
         List<Element> result = new ArrayList<>();
-
         for (int matchIndex = 0; matchIndex < size; matchIndex++) {
             Element match = get(matchIndex);
             Node node = match;
-
-            for (int elementIndex = 1;;) {
+            for (int elementIndex = 1; ; ) {
                 node = iterate.apply(node);
-
                 if (node == null) {
                     break;
-                }
-                else if (node.getNodeType() == Node.ELEMENT_NODE) {
+                } else if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element e = (Element) node;
-
                     // TODO: [#34] Calculate elementSize()
                     if (until.filter(context(match, matchIndex, size, e, elementIndex, -1)))
                         break;
-
                     // TODO: [#34] Calculate elementSize()
                     if (filter.filter(context(match, matchIndex, size, e, elementIndex++, -1)))
                         result.add(e);
-
                     if (!all)
                         break;
                 }
             }
         }
-
         finisher.accept(result);
         return new Impl(document, namespaces, this).addUniqueElements(result);
     }
 
     @Override
     public final Impl siblings() {
-        return siblings(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl siblings(String selector) {
-        return siblings(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl siblings(Filter filter) {
-        return prevAll(filter).add(nextAll(filter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl slice(int start) {
-        return slice(start, Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl slice(int start, int end) {
-        final int size = size();
-
-        if (start < 0)
-            start = size + start;
-        if (end < 0)
-            end = size + end;
-
-        start = Math.max(0, start);
-        end = Math.min(size, end);
-
-        if (start > end)
-            return new Impl(document, namespaces);
-        if (start == 0 && end == size)
-            return this;
-
-        return new Impl(document, namespaces).addElements(elements.subList(start, end));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl matchText(String regex) {
-        return matchText(regex, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl matchText(String regex, boolean keepMatches) {
-        if (keepMatches)
-            return filter(JOOX.matchText(regex));
-        else
-            return not(JOOX.matchText(regex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl matchTag(String regex) {
-        return matchTag(regex, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl matchTag(String regex, boolean keepMatches) {
-        if (keepMatches)
-            return filter(JOOX.matchTag(regex));
-        else
-            return not(JOOX.matchTag(regex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match matchAttr(String name, String valueRegex) {
-        return matchAttr(name, valueRegex, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match matchAttr(String name, String valueRegex, boolean keepMatches) {
-        if (keepMatches)
-            return filter(JOOX.matchAttr(name, valueRegex));
-        else
-            return not(JOOX.matchAttr(name, valueRegex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl leaf() {
-        return filter(JOOX.leaf());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl after(String content) {
-        return after(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl after(Content content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            result.add(match);
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            DocumentFragment imported = Util.createContent(doc, text);
-            Node parent = match.getParentNode();
-            Node next = match.getNextSibling();
-
-            if (imported != null) {
-                result.addAll(JOOX.list(imported.getChildNodes()));
-                parent.insertBefore(imported, next);
-            }
-            else {
-                parent.insertBefore(doc.createTextNode(text), next);
-            }
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl after(Match... content) {
-        return after(Util.elements(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl after(Element... content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        List<Element> detached = Util.importOrDetach(document, content);
-
-        for (int i = 0; i < size; i++) {
-            Element element = get(i);
-            result.add(element);
-
-            Node parent = element.getParentNode();
-            Node next = element.getNextSibling();
-
-            for (Element e : detached)
-                if (i == 0)
-                    result.add((Element) parent.insertBefore(e, next));
-                else
-                    result.add((Element) parent.insertBefore(e.cloneNode(true), next));
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl before(String content) {
-        return before(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl before(Content content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            DocumentFragment imported = Util.createContent(doc, text);
-            Node parent = match.getParentNode();
-
-            if (imported != null) {
-                result.addAll(JOOX.list(imported.getChildNodes()));
-                parent.insertBefore(imported, match);
-            }
-            else {
-                parent.insertBefore(doc.createTextNode(text), match);
-            }
-
-            result.add(match);
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl before(Match... content) {
-        return before(Util.elements(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl before(Element... content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        List<Element> detached = Util.importOrDetach(document, content);
-
-        for (int i = 0; i < size; i++) {
-            Element element = get(i);
-            Node parent = element.getParentNode();
-
-            for (Element e : detached)
-                if (i == 0)
-                    result.add((Element) parent.insertBefore(e, element));
-                else
-                    result.add((Element) parent.insertBefore(e.cloneNode(true), element));
-
-            result.add(element);
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl append(String content) {
-        return append(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl append(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            DocumentFragment imported = Util.createContent(doc, text);
-
-            if (imported != null)
-                match.appendChild(imported);
-            else
-                match.appendChild(doc.createTextNode(text));
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl append(Match... content) {
-        return append(Util.elements(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl append(Element... content) {
-        final int size = size();
-
-        List<Element> detached = Util.importOrDetach(document, content);
-
-        for (int i = 0; i < size; i++)
-            for (Element e : detached)
-                if (i == 0)
-                    get(i).appendChild(e);
-                else
-                    get(i).appendChild(e.cloneNode(true));
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prepend(String content) {
-        return prepend(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prepend(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            DocumentFragment imported = Util.createContent(doc, text);
-            Node first = match.getFirstChild();
-
-            if (imported != null)
-                match.insertBefore(imported, first);
-            else
-                match.insertBefore(doc.createTextNode(text), first);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prepend(Match... content) {
-        return prepend(Util.elements(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl prepend(Element... content) {
-        final int size = size();
-
-        List<Element> detached = Util.importOrDetach(document, content);
-
-        for (int i = 0; i < size; i++) {
-            for (Element e : detached) {
-                Element element = get(i);
-                Node first = element.getFirstChild();
-
-                if (i == 0)
-                    element.insertBefore(e, first);
-                else
-                    element.insertBefore(e.cloneNode(true), first);
-            }
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<String> attrNames() {
-        Set<String> result = new LinkedHashSet<>();
-
-        for (Element e : this) {
-            NamedNodeMap m = e.getAttributes();
-            int length = m.getLength();
-
-            for (int i = 0; i < length; i++) {
-                Attr a = (Attr) m.item(i);
-                result.add(a.getName());
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String attr(String name) {
-        if (size() > 0)
-            return Util.attr(get(0), name);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T attr(String name, Class<T> type) {
-        return convert(attr(name), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> attrs(String name) {
-        List<String> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(Util.attr(element, name));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> attrs(String name, Class<T> type) {
-        return convert(attrs(name), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl attr(String name, String value) {
-        return attr(name, JOOX.content(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl attr(String name, Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            String value = content.content(context(match, matchIndex, size));
-
-            if (value == null)
-                match.removeAttribute(name);
-            else
-                match.setAttribute(name, value);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl removeAttr(String name) {
-        return attr(name, (String) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String content() {
-        return content(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String content(int index) {
-        return content(get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> contents() {
-        List<String> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(content(element));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> contents(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(content(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final String content(Element element) {
         if (element == null)
             return null;
-
         NodeList children = element.getChildNodes();
-
         // The element is empty
         if (children.getLength() == 0)
             return "";
-
-        // The element contains only text
+        else // The element contains only text
         // [#151] TODO: Check this code's efficiency
-        else if (Util.textNodesOnly(children))
+        if (Util.textNodesOnly(children))
             return element.getTextContent().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
-
-        // The element contains content
-        else {
+        else // The element contains content
+        {
             // [#151] TODO: Check this code's efficiency
             String name = element.getTagName();
             return Util.toString(element).replaceAll("(?s)^<" + name + "(?:[^>]*)>(.*)</" + name + ">$", "$1");
@@ -1326,170 +852,117 @@ class Impl implements Match {
 
     @Override
     public final Impl content(String content) {
-        return content(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl content(Object content) {
-        return content(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl content(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            String text = content.content(context(match, matchIndex, size));
-
-            DocumentFragment imported = Util.createContent(match.getOwnerDocument(), text);
-            if (imported != null) {
-                match.setTextContent("");
-                match.appendChild(imported);
-            }
-            else {
-                match.setTextContent(text);
-            }
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String text() {
-        return text(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String text(int index) {
-        Element element = get(index);
-
-        if (element != null)
-            return element.getTextContent();
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T text(Class<T> type) {
-        return convert(text(), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> texts() {
-        List<String> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(element.getTextContent());
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> texts(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(text(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> texts(Class<T> type) {
-        return convert(texts(), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl text(String content) {
-        return text(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl text(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            match.setTextContent(content.content(context(match, matchIndex, size)));
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String cdata() {
-        return text();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String cdata(int index) {
-        return text(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T cdata(Class<T> type) {
-        return text(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> cdatas() {
-        return texts();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> cdatas(int... indexes) {
-        return texts(indexes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> cdatas(Class<T> type) {
-        return texts(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl cdata(String content) {
-        return cdata(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl cdata(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            String text = content.content(context(match, matchIndex, size));
-            empty(match);
-            match.appendChild(match.getOwnerDocument().createCDATASection(text));
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match empty() {
-        for (Element element : elements)
-            empty(element);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl remove() {
-        return remove(all());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl remove(String selector) {
-        return remove(selector(selector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl remove(Filter filter) {
-        for (Element element : filter0(filter))
-            remove(element);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final void remove(Element element) {
@@ -1499,486 +972,236 @@ class Impl implements Match {
 
     private final void empty(Element element) {
         Node child;
-
-        while ((child = element.getFirstChild()) != null)
-            element.removeChild(child);
+        while ((child = element.getFirstChild()) != null) element.removeChild(child);
     }
 
     @Override
     public final Impl wrap(String content) {
-        return wrap(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl wrap(Content content) {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Node parent = match.getParentNode();
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            Element wrapper = doc.createElement(text);
-            parent.replaceChild(wrapper, match);
-            wrapper.appendChild(match);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl unwrap() {
-        final int size = size();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Node wrapper = match.getParentNode();
-            Node parent = wrapper.getParentNode();
-
-            // match or wrapper is the document element
-            if (wrapper.getNodeType() == Node.DOCUMENT_NODE ||
-                parent.getNodeType() == Node.DOCUMENT_NODE) {
-
-                throw new RuntimeException("Cannot unwrap document element or direct children thereof");
-            }
-
-            parent.replaceChild(match, wrapper);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl replaceWith(String content) {
-        return replaceWith(JOOX.content(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl replaceWith(Content content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-            Document doc = match.getOwnerDocument();
-
-            String text = nonNull(content.content(context(match, matchIndex, size)));
-            DocumentFragment imported = Util.createContent(doc, text);
-            Node parent = match.getParentNode();
-
-            if (imported != null) {
-                result.addAll(JOOX.list(imported.getChildNodes()));
-                parent.replaceChild(imported, match);
-            }
-            else {
-                parent.replaceChild(doc.createTextNode(text), match);
-            }
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl replaceWith(Match... content) {
-        return replaceWith(Util.elements(content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl replaceWith(Element... content) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-        List<Element> detached = Util.importOrDetach(document, content);
-
-        for (int i = 0; i < size; i++) {
-            Element element = get(i);
-            Node parent = element.getParentNode();
-
-            for (Element e : detached) {
-                Element replacement;
-
-                if (i == 0)
-                    replacement = e;
-                else
-                    replacement = (Element) e.cloneNode(true);
-
-                parent.insertBefore(replacement, element);
-                result.add(replacement);
-            }
-
-            parent.removeChild(element);
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match rename(String tag) {
-        return rename(JOOX.content(tag));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match rename(Content tag) {
-        final int size = size();
-
-        List<Element> result = new ArrayList<>();
-
-        for (int matchIndex = 0; matchIndex < size; matchIndex++) {
-            Element match = get(matchIndex);
-
-            String text = nonNull(tag.content(context(match, matchIndex, size)));
-            result.add((Element) document.renameNode(match, "", text));
-        }
-
-        elements.clear();
-        elements.addAll(result);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Utility API
     // -------------------------------------------------------------------------
-
     private final boolean isFast(Filter filter) {
         return filter instanceof FastFilter;
     }
 
     @Override
     public final Impl copy() {
-        Impl copy = new Impl(document, namespaces, previousMatch);
-        copy.elements.addAll(elements);
-        return copy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String xpath() {
-        return xpath(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String xpath(int index) {
-        Element element = get(index);
-
-        if (element != null)
-            return Util.xpath(element);
-        else
-            return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> xpaths() {
-        List<String> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(Util.xpath(element));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> xpaths(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(xpath(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String tag() {
-        return tag(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String tag(int index) {
-        Element element = get(index);
-
-        if (element != null)
-            return stripNamespace(element.getTagName());
-        else
-            return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> tags() {
-        List<String> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(stripNamespace(element.getTagName()));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> tags(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(tag(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String id() {
-        return id(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String id(int index) {
-        return eq(index).attr("id");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T id(Class<T> type) {
-        return JOOX.convert(id(), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> ids() {
-        return attrs("id");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<String> ids(int... indexes) {
-        List<String> result = new ArrayList<>();
-
-        for (int index : indexes)
-            result.add(id(index));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> ids(Class<T> type) {
-        return JOOX.convert(ids(), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---------------------------------------------------------------------
     // XXX: Transformation
     // ---------------------------------------------------------------------
-
     @Override
     public final Match write(Writer writer) throws IOException {
-        try (Writer w = writer) {
-            for (Element e : this)
-                writer.write(JOOX.$(e).toString());
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Match write(OutputStream stream) throws IOException {
-        return write(new OutputStreamWriter(stream));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("resource")
     @Override
     public final Match write(File file) throws IOException {
-        return write(new FileOutputStream(file));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> unmarshal(Class<T> type) {
-        List<T> result = new ArrayList<>();
-
-        for (Element element : elements)
-            result.add(JAXB.unmarshal(new DOMSource(element), type));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> List<T> unmarshal(Class<T> type, int... indexes) {
-        return eq(indexes).unmarshal(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T unmarshalOne(Class<T> type) {
-        List<T> list = unmarshal(type);
-
-        if (list.size() > 0)
-            return list.get(0);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final <T> T unmarshalOne(Class<T> type, int index) {
-        return eq(index).unmarshalOne(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(Transformer transformer) {
-        List<DOMResult> results = new ArrayList<>();
-        List<Element> newElements = new ArrayList<>();
-
-        // Transform all matched elements
-        try {
-            for (Element element : get()) {
-                DOMResult result = new DOMResult();
-                transformer.transform(new DOMSource(element), result);
-                results.add(result);
-            }
-        }
-        catch (TransformerException e) {
-            throw new RuntimeException(e);
-        }
-
-        // Replace all matched elements by their resulting transformations
-        for (int i = 0; i < size(); i++) {
-            Element element = get(i);
-            Element result = ((Document) results.get(i).getNode()).getDocumentElement();
-
-            result = (Element) document().importNode(result, true);
-            element.getParentNode().replaceChild(result, element);
-            newElements.add(result);
-        }
-
-        return new Impl(document, namespaces).addElements(newElements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(Source transformer) {
-        try {
-            return transform(TransformerFactory.newInstance().newTransformer(transformer));
-        }
-        catch (TransformerConfigurationException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(InputStream transformer) {
-        return transform(new StreamSource(transformer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(Reader transformer) {
-        return transform(new StreamSource(transformer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(URL transformer) {
-        try {
-            return transform(transformer.openStream());
-        }
-        catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(File transformer) {
-        return transform(new StreamSource(transformer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Impl transform(String transformer) {
-        return transform(new StreamSource(new File(transformer)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Match sort(final Comparator<Element> comparator) {
-        Impl result = new Impl(document, namespaces);
-
-        List<Element> newElements = new ArrayList<>(elements);
-        newElements.sort(comparator);
-
-        for (Element e : newElements)
-            if (e != null)
-                result.addElements(e);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Object
     // -------------------------------------------------------------------------
-
     @Override
     public String toString() {
-        if (elements.size() == 0) {
-            return "[]";
-        }
-        else if (elements.size() == 1) {
-            return Util.toString(get(0));
-        }
-        else {
-            StringBuilder sb = new StringBuilder();
-            String separator = "";
-
-            sb.append("[");
-
-            for (Element element : elements) {
-                sb.append(separator);
-                sb.append(Util.toString(element));
-                separator = ",\n";
-            }
-
-            sb.append("]");
-            return sb.toString();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((document == null) ? 0 : document.hashCode());
-        result = prime * result + ((elements == null) ? 0 : elements.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-
-        // Compare types
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-
-        // Compare documents
-        Impl other = (Impl) obj;
-        if (document == null) {
-            if (other.document != null) {
-                return false;
-            }
-        }
-        else if (!document.equals(other.document)) {
-            return false;
-        }
-
-        // Compare elements
-        if (elements == null) {
-            if (other.elements != null) {
-                return false;
-            }
-        }
-        else if (!elements.equals(other.elements)) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // XXX: Utilities
     // -------------------------------------------------------------------------
-
     /**
      * A selector pattern that can be evaluated using standard DOM API
      */
@@ -1991,6 +1214,7 @@ class Impl implements Match {
     private static class VariableResolver implements XPathVariableResolver {
 
         private final String expression;
+
         private final Object[] variables;
 
         VariableResolver(String expression, Object[] variables) {
@@ -2000,19 +1224,7 @@ class Impl implements Match {
 
         @Override
         public final Object resolveVariable(QName variable) {
-            int index;
-
-            try {
-                index = Integer.parseInt(variable.getLocalPart()) - 1;
-            }
-            catch (NumberFormatException e) {
-                throw new IllegalArgumentException("Variable " + variable + " is not supported by jOOX. Only numerical variables can be used for " + expression);
-            }
-
-            if (index < variables.length)
-                return variables[index];
-            else
-                throw new IndexOutOfBoundsException("No variable defined for " + variable + " in " + expression);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -2031,22 +1243,17 @@ class Impl implements Match {
         @SuppressWarnings("rawtypes")
         @Override
         public final Iterator getPrefixes(String namespaceURI) {
-            return chained == null ? emptyList().iterator() : chained.getPrefixes(namespaceURI);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final String getPrefix(String namespaceURI) {
-            return chained == null ? "" : chained.getPrefix(namespaceURI);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final String getNamespaceURI(String prefix) {
-            String namespaceURI = chained == null ? "" : chained.getNamespaceURI(prefix);
-
-            if ("".equals(namespaceURI) && namespaces.containsKey(prefix))
-                namespaceURI = namespaces.get(prefix);
-
-            return namespaceURI;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -1,7 +1,5 @@
 package org.joox.selector;
 
-
-
 /**
  * An implementation of {@link Specifier} for attributes.
  * <p/>
@@ -15,18 +13,32 @@ package org.joox.selector;
  */
 class AttributeSpecifier implements Specifier {
 
-    /** The type of match to perform for the attribute. */
+    /**
+     * The type of match to perform for the attribute.
+     */
     public static enum Match {
-        EXACT, LIST, HYPHEN, PREFIX, SUFFIX, CONTAINS
-    };
 
-    /** The name of the attribute. */
+        EXACT,
+        LIST,
+        HYPHEN,
+        PREFIX,
+        SUFFIX,
+        CONTAINS
+    }
+
+    /**
+     * The name of the attribute.
+     */
     private final String name;
 
-    /** The attribute value. */
+    /**
+     * The attribute value.
+     */
     private final String value;
 
-    /** The type of match to perform for the attribute. */
+    /**
+     * The type of match to perform for the attribute.
+     */
     private final Match match;
 
     /**
@@ -66,7 +78,7 @@ class AttributeSpecifier implements Specifier {
      * @return The name of the attribute.
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +87,7 @@ class AttributeSpecifier implements Specifier {
      * @return The attribute value or {@code null}.
      */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +96,7 @@ class AttributeSpecifier implements Specifier {
      * @return The type of match or {@code null}.
      */
     public Match getMatch() {
-        return match;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +104,6 @@ class AttributeSpecifier implements Specifier {
      */
     @Override
     public Type getType() {
-        return Type.ATTRIBUTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
